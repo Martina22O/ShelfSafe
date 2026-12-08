@@ -33,16 +33,16 @@ BEGIN
     PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
 
     -- --------------------------------------------------------------------------
-    -- TEST 1: Simulate Payment for Monthly Premium (₱99)
+    -- TEST 1: Simulate Payment for Monthly Premium (₱119)
     -- --------------------------------------------------------------------------
     v_res := public.simulate_subscription_payment('premium_monthly', 'simulated_card');
     IF (v_res->>'success')::BOOLEAN <> TRUE OR (v_res->>'status') <> 'active' OR (v_res->>'is_premium')::BOOLEAN <> TRUE THEN
         RAISE EXCEPTION 'TEST 1 FAILED: simulate_subscription_payment monthly returned unexpected payload: %', v_res;
     END IF;
-    IF (v_res->>'plan_price')::NUMERIC <> 99.00 THEN
-        RAISE EXCEPTION 'TEST 1 FAILED: expected plan_price 99.00, got %', (v_res->>'plan_price');
+    IF (v_res->>'plan_price')::NUMERIC <> 119.00 THEN
+        RAISE EXCEPTION 'TEST 1 FAILED: expected plan_price 119.00, got %', (v_res->>'plan_price');
     END IF;
-    RAISE NOTICE 'TEST 1 PASSED: Monthly simulation activated successfully (₱99)';
+    RAISE NOTICE 'TEST 1 PASSED: Monthly simulation activated successfully (₱119)';
 
     -- Verify user_subscriptions record
     SELECT * INTO v_sub FROM public.user_subscriptions WHERE owner_id = v_test_user;
@@ -155,13 +155,23 @@ BEGIN
     RAISE NOTICE 'TEST 8 PASSED: get_user_subscription returned correct active state, auto_renew, and period metadata';
 
     -- --------------------------------------------------------------------------
-    -- TEST 9: Upgrade to Annual Premium (₱499)
+    -- TEST 9: Upgrade to Quarterly (₱329), Semi-Annual (₱599), and Annual (₱999)
     -- --------------------------------------------------------------------------
-    v_res := public.simulate_subscription_payment('premium_annual', 'simulated_card');
-    IF (v_res->>'plan_id') <> 'premium_annual' OR (v_res->>'plan_price')::NUMERIC <> 499.00 THEN
-        RAISE EXCEPTION 'TEST 9 FAILED: Annual upgrade failed: %', v_res;
+    v_res := public.simulate_subscription_payment('premium_quarterly', 'simulated_card');
+    IF (v_res->>'plan_id') <> 'premium_quarterly' OR (v_res->>'plan_price')::NUMERIC <> 329.00 THEN
+        RAISE EXCEPTION 'TEST 9a FAILED: Quarterly upgrade failed: %', v_res;
     END IF;
-    RAISE NOTICE 'TEST 9 PASSED: Annual Premium simulation activated successfully (₱499)';
+
+    v_res := public.simulate_subscription_payment('premium_semiannual', 'simulated_card');
+    IF (v_res->>'plan_id') <> 'premium_semiannual' OR (v_res->>'plan_price')::NUMERIC <> 599.00 THEN
+        RAISE EXCEPTION 'TEST 9b FAILED: Semi-Annual upgrade failed: %', v_res;
+    END IF;
+
+    v_res := public.simulate_subscription_payment('premium_annual', 'simulated_card');
+    IF (v_res->>'plan_id') <> 'premium_annual' OR (v_res->>'plan_price')::NUMERIC <> 999.00 THEN
+        RAISE EXCEPTION 'TEST 9c FAILED: Annual upgrade failed: %', v_res;
+    END IF;
+    RAISE NOTICE 'TEST 9 PASSED: Quarterly (₱329), Semi-Annual (₱599), and Annual (₱999) simulations activated successfully';
 
     RAISE NOTICE '--- ALL 9 SIMULATION TESTS PASSED SUCCESSFULLY ---';
 END $$;

@@ -239,7 +239,7 @@ export function SubscriptionOnboardingModal({
                   <div className="flex items-baseline gap-1 mt-0.5">
                     <span className="text-sm font-extrabold text-[#207429]">₱{plan.pricePhp}</span>
                     <span className="text-[10px] text-[#7a7469]">
-                      /{plan.billingCycle === 'monthly' ? 'mo' : plan.billingCycle === 'quarterly' ? '3 mos' : plan.billingCycle === 'semiannual' ? '6 mos' : 'yr'}
+                      / {plan.billingCycle === 'monthly' ? 'month' : plan.billingCycle === 'quarterly' ? '3 months' : plan.billingCycle === 'semiannual' ? '6 months' : 'year'}
                     </span>
                   </div>
                   <p className="text-[10px] font-semibold text-[#D97706] mt-0.5">
