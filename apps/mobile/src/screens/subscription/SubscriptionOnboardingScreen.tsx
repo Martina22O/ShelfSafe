@@ -215,7 +215,7 @@ export default function SubscriptionOnboardingScreen({ onComplete }: Props) {
                       <View style={styles.priceRow}>
                         <Text style={styles.priceAmount}>₱{plan.pricePhp}</Text>
                         <Text style={styles.priceCycle}>
-                          /{plan.billingCycle === 'monthly' ? 'mo' : plan.billingCycle === 'quarterly' ? '3 mos' : plan.billingCycle === 'semiannual' ? '6 mos' : 'yr'}
+                          {' / '}{plan.billingCycle === 'monthly' ? 'month' : plan.billingCycle === 'quarterly' ? '3 months' : plan.billingCycle === 'semiannual' ? '6 months' : 'year'}
                         </Text>
                       </View>
                       {plan.discountLabel ? (

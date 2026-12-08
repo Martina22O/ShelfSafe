@@ -6,7 +6,7 @@
  * - Current subscription status (Free / 30-Day Trial / Premium)
  * - Days remaining countdown and expiration date
  * - Auto-renewal setting and cancellation controls
- * - Full list of subscription plans (₱99, ₱189, ₱289, ₱499)
+ * - Full list of subscription plans (₱119, ₱329, ₱599, ₱999)
  * - Standard payment details checkout modal with dummy card validation
  * - Small demo disclosure
  * - Feature comparison between Free and Premium
@@ -543,7 +543,7 @@ export default function SubscriptionManagementScreen({ navigation }: Props) {
                     <View style={styles.planItemPriceRow}>
                       <Text style={styles.planItemPrice}>₱{plan.pricePhp}</Text>
                       <Text style={styles.planItemCycle}>
-                        /{plan.billingCycle === 'monthly' ? 'month' : plan.billingCycle === 'quarterly' ? '3 months' : plan.billingCycle === 'semiannual' ? '6 months' : 'year'}
+                        {' / '}{plan.billingCycle === 'monthly' ? 'month' : plan.billingCycle === 'quarterly' ? '3 months' : plan.billingCycle === 'semiannual' ? '6 months' : 'year'}
                       </Text>
                     </View>
                     {plan.discountLabel && (

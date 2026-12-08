@@ -583,7 +583,7 @@ export default function SubscriptionPage() {
                   <div className="flex items-baseline gap-1 mt-2">
                     <span className="text-3xl font-black text-[#207429]">₱{plan.pricePhp}</span>
                     <span className="text-xs font-medium text-[#7a7469]">
-                      /{plan.billingCycle === 'monthly' ? 'month' : plan.billingCycle === 'quarterly' ? '3 mos' : plan.billingCycle === 'semiannual' ? '6 mos' : 'year'}
+                      / {plan.billingCycle === 'monthly' ? 'month' : plan.billingCycle === 'quarterly' ? '3 months' : plan.billingCycle === 'semiannual' ? '6 months' : 'year'}
                     </span>
                   </div>
 
